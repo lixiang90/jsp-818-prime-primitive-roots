@@ -98,7 +98,7 @@ theorem odd_primes_of_mcgown_trevino_trudgian
     exact_mod_cast (show (q : ℝ) < p by linarith)
 
 /-- The published GRH implication is an explicit, unformalized argument. -/
-theorem erdos_985 (grh : DirichletGRH)
+theorem erdos_985_of_published_bound (grh : DirichletGRH)
     (theorem_one : DirichletGRH → McGownTrevinoTrudgianBound) :
     ∀ p : ℕ, p.Prime → p ≠ 2 →
       ∃ q : ℕ, q.Prime ∧ q < p ∧ orderOf (q : ZMod p) = p - 1 :=
@@ -107,6 +107,6 @@ theorem erdos_985 (grh : DirichletGRH)
 #print axioms finite_range
 #print axioms two_exception
 #print axioms odd_primes_of_mcgown_trevino_trudgian
-#print axioms erdos_985
+#print axioms erdos_985_of_published_bound
 
 end JSP818

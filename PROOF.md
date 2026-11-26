@@ -1,6 +1,8 @@
 # A prime primitive root below every odd prime
 
-Assume the generalized Riemann hypothesis for Dirichlet $L$-functions. For every odd prime $p$, there is a prime $q<p$ whose multiplicative order modulo $p$ is $p-1$. This is the odd-prime formulation of Erdős problem 985. At $p=2$ there is no smaller prime. [Erdős, printed p. 233](https://www.renyi.hu/~p_erdos/1965-17.pdf) · [Corresponding Lean problem statement](https://github.com/google-deepmind/formal-conjectures/blob/d8d031d4998c78575159ccab9a7a9e95ce043883/FormalConjectures/ErdosProblems/985.lean#L27-L33)
+For every odd prime $p$, there is a prime $q<p$ whose multiplicative order modulo $p$ is $p-1$. This is the odd-prime formulation of Erdős problem 985. At $p=2$ there is no smaller prime. [Erdős, printed p. 233](https://www.renyi.hu/~p_erdos/1965-17.pdf) · [Corresponding Lean problem statement](https://github.com/google-deepmind/formal-conjectures/blob/d8d031d4998c78575159ccab9a7a9e95ce043883/FormalConjectures/ErdosProblems/985.lean#L27-L33)
+
+The compact GRH proof establishes nonvanishing for every Dirichlet character in $\Re(s)>1/2$, with the usual pole exception. This is definitionally the `JSP818.DirichletGRH` used in the character-sieve argument below. Substituting that theorem into `erdos_985_of_grh` proves the stated result. [Compact theorem](vendor/grh-compact/src/Main.lean) · [Exact hypothesis](DirichletGRH.lean) · [Final composition](PrimePrimitiveRoot.lean)
 
 ## Large primes
 
@@ -116,4 +118,4 @@ Lean checks every integer in each resulting interval. A row can be discharged by
 
 ## Attribution and input
 
-McGown, Treviño and Trudgian proved the stronger square-root bound used in the short published deduction. The direct Lean proof above derives its smoothed character estimate from Dirichlet GRH. Levent Alpöge announced the upstream GRH development with Claude. This repository accepts the indicated Dirichlet theorem as a premise. The submitting account lixiang90 used OpenAI Codex for the downstream write-up, witness checks and Lean code. [Published bound](https://campus.lakeforest.edu/trevino/GrosswaldGRH.pdf#page=2) · [Alpöge's announcement](https://alpo.ge/remark.pdf) · [Upstream theorem](https://github.com/CocoSgt/riemann-hypothesis-lean/blob/7cbf7a0c32fca1badf05931879a37c3f8a2b03b4/src/Main.lean#L8)
+McGown, Treviño and Trudgian proved the stronger square-root bound used in the short published deduction. The direct Lean proof derives its smoothed character estimate from Dirichlet GRH. The build supplies that theorem from the compact rewriting of Levent Alpöge's proof with Claude. The submitting account lixiang90 used OpenAI Codex for the downstream write-up, witness checks, Lean code and integration. [Published bound](https://campus.lakeforest.edu/trevino/GrosswaldGRH.pdf#page=2) · [Alpöge's announcement](https://alpo.ge/remark.pdf) · [Compact proof and attribution](vendor/GRH.md)
