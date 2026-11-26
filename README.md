@@ -36,7 +36,9 @@ lake env lean verification/Unconditional.lean
 
 The modules `FiniteCases.K2` through `FiniteCases.K9` can be built individually, for example with `lake build FiniteCases.K5`. The largest case, `K5`, has five independently cached intervals. A low-memory build can run each of those five targets individually and then build the eight factor-count modules one at a time. [Five-factor intervals](FiniteCases/Five)
 
-All eight targets share the same certificate generator and coverage proof. The earlier finite-verification record gives the counts and axiom audit for `basicFiniteInput_verified` and the intermediate theorem `erdos_985_of_grh`. The new audit checks the explicit prime and order conditions against the unconditional theorem and prints its transitive axioms. [Finite-verification record](verification/grh-exhaustion.txt) · [Unconditional statement audit](verification/Unconditional.lean)
+All eight targets share the same certificate generator and coverage proof. The earlier finite-verification record gives the counts and axiom audit for `basicFiniteInput_verified` and the intermediate theorem `erdos_985_of_grh`. The new audit checks the explicit prime and order conditions against the unconditional theorem and prints its transitive axioms. [Finite-verification record](verification/grh-exhaustion.txt) · [Unconditional statement audit](verification/Unconditional.lean) · [Build and kernel verification record](verification/unconditional.txt)
+
+To recheck the full compact dependency against the pinned Mathlib environment, run `lake build GRH/Lib GRH/New GRH/Main` and then `lake env lean --tstack=400000 verification/ReplayCompact.lean`. The kernel replay checked 51,804 declarations across all 794 compact modules. [Replay program](verification/ReplayCompact.lean)
 
 ## Reproducing the larger finite checks
 

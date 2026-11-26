@@ -1,0 +1,75 @@
+JSP-000818 / Erdős 985 — unconditional statement and kernel audit
+Selected proof commit: 2e52477e8521600cbdcb791e5af8d5d6cb84ced9
+Verification completed (UTC): 2026-11-26T10:27:58.3315926Z
+Lean 4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc), Windows x86-64
+mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679
+
+The statement audit uses the expanded assertion that, for every prime p other
+than 2, there is a prime q < p of order p - 1 in ZMod p. The proof applies
+the compact nonvanishing theorem and the unconditional finite calculation.
+All eight FiniteCases.K2 through K9 modules and all five intervals of K5
+were compiled on Lean 4.35.0. A fresh run of python check_wheel.py
+matched both independent enumerations on 111,011 residual prime moduli.
+The largest modulus was 1,402,927,891 and the largest least witness was
+193. The finite Lean theorem proves coverage and checks witnesses itself.
+
+GRH source and build
+
+Upstream: lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207
+Upstream grh-compact/src and local vendor/grh-compact/src Git tree: b834f80c6399db99d54ce171ba541c4a95a4f90f
+All 794 production Lean files have identical Git blob IDs in both trees.
+The local GRH package is a source dependency of the default build. The
+build reused the pinned mathlib and compact-proof build caches. The local
+upstream cold-build record for this source started with zero project
+objects and finished with all 794 production modules compiled.
+
+$ lake build GRH/Lib GRH/New GRH/Main
+Build completed successfully (9843 jobs).
+
+$ lake build
+Build completed successfully (9901 jobs).
+
+$ lake env lean verification/Unconditional.lean
+JSP818.erdos_985 : ∀ (p : ℕ), Nat.Prime p → p ≠ 2 → JSP818.HasSmallPrimeRoot p
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP818.basicFiniteInput_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP818.erdos_985_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP818.erdos_985' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Additional checks with the official LeanChecker
+
+Both prize repositories contain the identical upstream source tree. The
+shared upstream check was run once for that tree and these pins.
+The source in verification/ReplayCompact.lean imports Mathlib as its
+starting environment, collects every declaration introduced by the
+794 compact modules, rejects any added axiom, and checks the resulting
+declarations with the official Lean kernel replay. Both exported
+results must be theorems in the newly checked environment.
+
+$ lake env lean --tstack=400000 verification/ReplayCompact.lean
+Replayed 51804 declarations across 794 compact modules against Mathlib; both RH and Dirichlet nonvanishing are checked theorems.
+
+The following module declarations were replayed against their imports
+with replayFromImports. Both runs exited with code zero.
+  Statements
+  New.Main
+  Main
+  ExplicitTwist
+  FiniteCases
+  PrimePrimitiveRoot
+
+To repeat these checks, save the following as a local .lean file and
+run lake env lean on it from the repository root.
+
+import LeanChecker
+
+#eval replayFromImports `Statements
+#eval replayFromImports `New.Main
+#eval replayFromImports `Main
+#eval replayFromImports `ExplicitTwist
+#eval replayFromImports `FiniteCases
+#eval replayFromImports `PrimePrimitiveRoot
+
+Clean checkout: lake exe cache get, then lake build, followed by the
+statement audit printed above. The README links the mathematical argument
+and the provenance of the upstream contributions.
